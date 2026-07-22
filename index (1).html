@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HeroTrack — Kids Daily Missions</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-badge">🚀</span>
+    <span class="brand-name">HeroTrack</span>
+  </div>
+
+  <form id="add-child-form" class="add-child-form" autocomplete="off">
+    <label for="child-name-input" class="sr-only">Child's name</label>
+    <input id="child-name-input" type="text" placeholder="New hero's name…" maxlength="24" required>
+    <button type="submit" class="btn btn-accent">
+      <span>✨ Register Hero</span>
+    </button>
+  </form>
+
+  <nav class="view-switch">
+    <button id="btn-daily-view" class="btn btn-ghost is-active" type="button">📋 Missions</button>
+    <button id="btn-report-view" class="btn btn-ghost" type="button">📈 Reports</button>
+  </nav>
+</header>
+
+<main id="daily-view" class="view">
+  <div id="empty-state" class="empty-state hidden">
+    <div class="empty-emoji">🦸</div>
+    <p>No heroes registered yet.<br>Add a name above to create the first mission board.</p>
+  </div>
+  <div id="children-list" class="children-list"></div>
+</main>
+
+<main id="report-view" class="view hidden">
+  <div class="report-header">
+    <h1>Mission Analytics</h1>
+    <p>Weekly &amp; monthly progress, tracked automatically every Monday.</p>
+  </div>
+  <div id="report-empty" class="empty-state hidden">
+    <div class="empty-emoji">📭</div>
+    <p>No data yet — register a hero and complete some missions first!</p>
+  </div>
+  <div id="report-list" class="report-list"></div>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<template id="child-card-template">
+  <article class="child-card">
+    <div class="child-profile">
+      <label class="avatar" title="Click to change photo">
+        <input type="file" accept="image/*" class="avatar-input" hidden>
+        <span class="avatar-fallback">⭐</span>
+        <img class="avatar-img hidden" alt="">
+      </label>
+      <h2 class="child-name" title="Double-click to rename" tabindex="0"></h2>
+      <button class="btn btn-danger btn-small btn-remove-child" type="button">❌ Remove</button>
+    </div>
+
+    <div class="missions">
+      <form class="mission-form" autocomplete="off">
+        <input type="text" class="mission-input" placeholder="New mission…" maxlength="40">
+        <button type="submit" class="btn btn-mini">➕</button>
+      </form>
+      <div class="mission-list"></div>
+    </div>
+
+    <div class="metrics">
+      <div class="daily-chart">
+        <h3>Daily Progress</h3>
+        <div class="bars"></div>
+      </div>
+
+      <div class="weekly-ring">
+        <h3>Weekly Target</h3>
+        <div class="ring-wrap">
+          <svg viewBox="0 0 110 110" class="ring-svg">
+            <circle class="ring-track" cx="55" cy="55" r="45"></circle>
+            <circle class="ring-fill" cx="55" cy="55" r="45"></circle>
+          </svg>
+          <button class="ring-reset" type="button" title="Reset this week's missions">🗓️<br>Reset</button>
+        </div>
+        <p class="ring-pct">0% weekly</p>
+      </div>
+    </div>
+  </article>
+</template>
+
+<template id="mission-row-template">
+  <div class="mission-row">
+    <button type="button" class="mission-pill">
+      <span class="mission-icon">📌</span>
+      <span class="mission-text"></span>
+    </button>
+    <button type="button" class="mission-delete" title="Delete mission">✕</button>
+  </div>
+</template>
+
+<template id="report-card-template">
+  <article class="report-card">
+    <header class="report-card-header">
+      <span class="report-star">⭐</span>
+      <h2 class="report-name"></h2>
+    </header>
+    <div class="report-monthly">
+      <p class="report-monthly-label">Overall Monthly Performance</p>
+      <div class="bar-track"><div class="bar-fill"></div></div>
+      <p class="report-monthly-stats"></p>
+    </div>
+    <div class="report-weeks">
+      <p class="report-weeks-label">Weekly Breakdown History</p>
+      <ul class="week-list"></ul>
+    </div>
+  </article>
+</template>
+
+<script src="js/app.js"></script>
+</body>
+</html>
